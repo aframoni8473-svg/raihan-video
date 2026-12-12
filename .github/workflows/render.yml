@@ -12,7 +12,11 @@ jobs:
           node-version: 20
       - name: Unzip project
         run: |
-          if [ -f project.zip ]; then unzip -o project.zip; fi
+          ls -la
+          Z=$(find . -iname "project*.zip" | head -1)
+          echo "zip: $Z"
+          if [ -z "$Z" ]; then echo "project.zip পাওয়া যায়নি"; exit 1; fi
+          unzip -o "$Z"
           ls src public
       - run: npm install
       - run: npx remotion render src/index.ts RayhanVideo out/rayhan.mp4 --codec=h264 --crf=18
