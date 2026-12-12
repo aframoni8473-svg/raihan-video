@@ -12,7 +12,7 @@ jobs:
           node-version: 20
       - run: npm install
       - name: Render
-        run: npx remotion render RaihanVideo out/raihan.mp4
+        run: npx remotion render src/index.ts RaihanVideo out/raihan.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: raihan-video
